@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talabalar Ro'yxati - CRUD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Talabalar Ro'yxati</h1>
+        
+        <!-- Form qismi -->
+        <div class="form-container">
+            <h2 id="form-title">Yangi Talaba Qo'shish</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="studentName">Ism Familiya:</label>
+                    <input type="text" id="studentName" placeholder="Masalan: Abdullayev Jamshid" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentAge">Yosh:</label>
+                    <input type="number" id="studentAge" placeholder="18" min="16" max="100" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentCourse">Kurs:</label>
+                    <select id="studentCourse" required>
+                        <option value="">Tanlang...</option>
+                        <option value="1">1-kurs</option>
+                        <option value="2">2-kurs</option>
+                        <option value="3">3-kurs</option>
+                        <option value="4">4-kurs</option>
+                    </select>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" id="submitBtn" class="btn btn-primary">
+                        ➕ Qo'shish
+                    </button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary" style="display: none;">
+                        ❌ Bekor qilish
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Qidiruv qismi -->
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="🔍 Talaba ismi bo'yicha qidirish...">
+        </div>
+
+        <!-- Jadval qismi -->
+        <div class="table-container">
+            <table id="studentsTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Ism Familiya</th>
+                        <th>Yosh</th>
+                        <th>Kurs</th>
+                        <th>Amallar</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsTableBody">
+                    <!-- JavaScript orqali to'ldiriladi -->
+                </tbody>
+            </table>
+            
+            <div id="emptyMessage" class="empty-message">
+                📋 Hozircha talabalar ro'yxati bo'sh
+            </div>
+        </div>
+
+        <!-- Statistika -->
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Jami talabalar:</span>
+                <span class="stat-value" id="totalStudents">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
